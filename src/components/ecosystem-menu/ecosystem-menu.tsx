@@ -11,18 +11,16 @@ interface IService {
     current?: boolean;
 }
 
-/** The Stexcore ecosystem — keep in sync as new services launch. */
+/** The Stexcore ecosystem: the main site, StexCRM, the assistant and this portfolio (same list as StexAssistant). */
 const services: IService[] = [
     { name: "Stexcore", tag: { es: "Agencia", en: "Agency" }, url: "https://stexcore.net" },
     { name: "StexCRM", tag: { es: "CRM a medida", en: "Custom CRM" }, url: "https://stexcrm.com" },
-    { name: "StexAcademy", tag: { es: "Cursos online", en: "Online courses" }, url: "https://academy.stexcore.net" },
-    { name: "StexBingo", tag: { es: "Bingo en vivo", en: "Live Bingo" }, url: "https://stexbingo.com" },
-    { name: "StexAssistant", tag: { es: "Chat de IA", en: "AI chat" }, url: "https://chat.stexcore.net" },
+    { name: "Stex", tag: { es: "Asistente de IA", en: "AI assistant" }, url: "https://chat.stexcore.net" },
     { name: "Portafolio", tag: { es: "Portafolio", en: "Portfolio" }, url: "https://portfolio.stexcore.net", current: true },
 ];
 
 const LABELS = {
-    es: { title: "Ecosistema Stexcore", subtitle: "Explorá los otros servicios", here: "Estás aquí" },
+    es: { title: "Ecosistema Stexcore", subtitle: "Explora los otros servicios", here: "Estás aquí" },
     en: { title: "Stexcore ecosystem", subtitle: "Explore our other services", here: "You're here" },
 };
 
