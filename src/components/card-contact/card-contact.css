@@ -1,5 +1,4 @@
 .icon {
-    /* transition: 0.5s margin-top; */
     border: 1px solid var(--color-border);
     background-color: var(--color-background);
     padding: 10px 10px;
@@ -8,7 +7,6 @@
 }
 
 .icon-line {
-    /* transition: 0.5s height; */
     height: 250px;
     width: 1px;
     /* Short brand line from the icon that fades out before the text */
@@ -21,7 +19,6 @@
 }
 
 .contact {
-    /* transition: 0.5s margin-top; */
     margin-top: 60px;
     font-weight: bold;
     text-wrap: nowrap;
@@ -29,21 +26,21 @@
 }
 
 .platform {
-    /* transition: 0.5s margin-top; */
     margin-top: 10px;
     text-wrap: nowrap;
     font-weight: bold;
 }
 
+/* Wide enough for the longest contact (the email) with room on both sides */
 .information {
-    min-width: 180px;
+    min-width: 260px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
 }
 
-@media screen and (max-width: 900px) {
+@media screen and (max-width: 1100px) {
     .icon-line {
         height: 100px;
         --line-end: 16px;
@@ -55,6 +52,7 @@
 
     .contact {
         margin-top: 20px;
+        font-size: medium;
     }
 
     .platform {
@@ -62,13 +60,15 @@
     }
 
     .information {
-        min-width: 150px;
+        min-width: 210px;
     }
 }
 
-@media screen and (max-width: 700px) {
+/* Stacked cards: full width, so the larger text fits again */
+@media screen and (max-width: 860px) {
     .contact {
         margin-top: 15px;
+        font-size: large;
     }
 
     .platform {
