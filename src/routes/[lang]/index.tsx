@@ -16,6 +16,13 @@ const PageComponent = component$(() => {
 
   return (
     <main class={styles["home"]}>
+      <img
+        class={[styles["brand"], "smooth"]}
+        src="/brand/logo-inline.svg"
+        alt="Stexcore Technology"
+        width={180}
+        height={28}
+      />
       <ul class={[styles["lang-content"], "smooth"]}>
         <EcosystemMenu></EcosystemMenu>
         <LangButton></LangButton>
@@ -36,13 +43,6 @@ const PageComponent = component$(() => {
               </li>
             </ul>
           </nav>
-          <img
-            class={[styles["logo"], "smooth"]}
-            src="/brand/icon.svg"
-            alt="Stexcore"
-            width={110}
-            height={110}
-          />
           <Present label={lang.value["home"]?.header || ""}></Present>
           <p class={[styles["typegraphy"], "smooth"]}>
             {lang.value["home"]?.phrase}

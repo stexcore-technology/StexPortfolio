@@ -3,6 +3,9 @@
     --brand-from: #E11D48;
     --brand-to: #C026D3;
     --brand-gradient: linear-gradient(135deg, var(--brand-from), var(--brand-to));
+    /* Light version of the gradient, from the top face of the S-cube; for text */
+    --brand-light-from: #FF6B88;
+    --brand-light-to: #F0ABFC;
     --color-accent: #F88BC2;
     --color-background: #050816;
     --color-surface: #0A1024;
