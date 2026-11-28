@@ -1,29 +1,20 @@
-.content-html body {
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
-  margin: 20px;
-  background-color: #1e1e1e;
-  color: #d4d4d4;
-}
-
 .content-html h1,
-.content-html h2 {
-  color: #dcdcdc;
+.content-html h2,
+.content-html strong {
+  color: var(--color-text);
 }
-
 
 .content-html pre {
-  background-color: #282c34;
-  color: #abb2bf; 
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
   padding: 20px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   overflow-x: auto;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-  border: 1px solid #3c4048; 
+  border: 1px solid var(--color-border);
 }
 
 .content-html code {
-  font-family: 'Fira Code', monospace; 
+  font-family: "Fira Code", monospace;
 }
 
 .content-html pre code {
@@ -32,21 +23,21 @@
 }
 
 .content-html .keyword {
-  color: #c678dd; 
+  color: #c678dd;
   font-weight: bold;
 }
 
 .content-html .string {
-  color: #98c379; 
+  color: #98c379;
 }
 
 .content-html .comment {
-  color: #5c6370; 
+  color: #5c6370;
   font-style: italic;
 }
 
 .content-html .number {
-  color: #d19a66; 
+  color: #d19a66;
 }
 
 .content-html .operator {
@@ -57,7 +48,6 @@
   color: #e5c07b;
 }
 
-
 .content-html table {
   width: 100%;
   border-collapse: collapse;
@@ -67,23 +57,26 @@
 .content-html th, .content-html td {
   padding: 12px;
   text-align: left;
-  border: 1px solid #dcdcdc;
+  border: 1px solid var(--color-border);
 }
 
 .content-html th {
-  background-color: #3c4048;
-  color: #ffffff; 
+  background-color: var(--color-elevated);
+  color: var(--color-text);
 }
 
 .content-html td {
-  background-color: #282c34;
-  color: #abb2bf; 
+  color: var(--color-text-secondary);
 }
 
-
 .content-html a {
-  color: #9cdcfe;
+  color: var(--color-accent);
   text-decoration: underline;
+}
+
+.content-html hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
 }
 
 .content-html ul {
@@ -101,20 +94,19 @@
 
 /* Inline code (outside of code blocks) */
 .content-html :not(pre) > code {
-  background-color: #2c313a;
-  color: #e06c75;
+  background-color: var(--color-elevated);
+  color: var(--color-accent);
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: var(--radius);
   font-size: 0.9em;
 }
 
 .content-html blockquote {
   margin: 16px 0;
   padding: 8px 16px;
-  border-left: 4px solid #61afef;
-  background-color: #282c34;
-  color: #abb2bf;
-  border-radius: 0 8px 8px 0;
+  border-left: 2px solid var(--color-accent);
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
 }
 
 /* highlight.js — atom-one-dark theme, scoped to project content */

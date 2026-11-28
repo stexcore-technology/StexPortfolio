@@ -32,7 +32,7 @@ The portfolio organizes its routes in a simple and accessible way:
 ## 🚀 Technologies Used
 
 - **Qwik**: Primary framework for ultra-fast performance.
-- **Custom CSS**: Sleek and minimalist styles.
+- **Custom CSS**: brand colors as variables in `src/global.css` (the same as stexcore.net, from `StexcoreBrand/kit/colors.css`), Sora font bundled in `public/fonts`, square corners. Logo and tab icons come from `StexcoreBrand/kit`.
 - **GitHub**: Source of the project information.
 - **Multilingual Support**: Lightweight and easily extensible implementation.
 
@@ -77,7 +77,7 @@ src/
 
 Get in touch!
 - GitHub: [stexcore](https://github.com/stexcore)
-- Email: your-email@example.com
+- Email: contacto@stexcore.net
 
 ## Express Server
 

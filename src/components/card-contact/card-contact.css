@@ -1,16 +1,19 @@
 .icon {
     /* transition: 0.5s margin-top; */
-    border: 1px solid var(--text-color);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-background);
     padding: 10px 10px;
     margin-top: 40px;
-    border-radius: 40px;
+    border-radius: var(--radius);
 }
 
 .icon-line {
     /* transition: 0.5s height; */
     height: 250px;
     width: 1px;
-    background-image: linear-gradient(var(--text-color), var(--text-color-secondary), transparent);
+    /* Short brand line from the icon that fades out before the text */
+    background-image: linear-gradient(var(--brand-from), var(--brand-to) calc(var(--line-end) - 12px), transparent var(--line-end));
+    --line-end: 52px;
     position: relative;
     display: flex;
     align-items: center;
@@ -43,6 +46,7 @@
 @media screen and (max-width: 900px) {
     .icon-line {
         height: 100px;
+        --line-end: 16px;
     }
 
     .icon {
@@ -73,5 +77,6 @@
 
     .icon-line {
         height: 80px;
+        --line-end: 12px;
     }
 }

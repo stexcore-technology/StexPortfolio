@@ -38,7 +38,7 @@ const PageComponent = component$(() => {
           </nav>
           <img
             class={[styles["logo"], "smooth"]}
-            src="/logo.png"
+            src="/brand/icon.svg"
             alt="Stexcore"
             width={110}
             height={110}

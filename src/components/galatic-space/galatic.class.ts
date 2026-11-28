@@ -32,7 +32,16 @@ interface IStar {
      * Default Speed Y
      */
     default_speed_y: number,
+    /**
+     * Fill color
+     */
+    color: string,
 }
+
+/**
+ * Star colors from the brand: mostly soft blue-white, a few pink and magenta
+ */
+const STAR_COLORS = ["#A9B4D0", "#A9B4D0", "#A9B4D0", "#A9B4D0", "#A9B4D0", "#F1F4FF", "#F88BC2", "#D1228E"];
 
 /**
  * Get range
@@ -105,6 +114,7 @@ export class Galactic {
                 speed_y: default_speed_y,
                 default_speed_x: default_speed_x,
                 default_speed_y: default_speed_y,
+                color: STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)],
             };
         });
     }
@@ -122,7 +132,7 @@ export class Galactic {
         // Draw circle
         ctx.beginPath();
         ctx.arc(x, y, star.size, 0, Math.PI * 2);
-        ctx.fillStyle = "rgb(180, 180, 180)";
+        ctx.fillStyle = star.color;
         ctx.fill();
     }
 

@@ -5,13 +5,13 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: 100%;
+    border-radius: var(--radius);
     background-color: transparent;
     border: none;
     cursor: pointer;
-    color: var(--text-color);
+    color: var(--color-text-secondary);
 }
 
 .icon-button:hover {
-    background-color: rgba(255,255,255,0.1);
+    background-color: var(--color-hover);
 }

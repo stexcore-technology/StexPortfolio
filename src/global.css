@@ -1,12 +1,42 @@
+/* Stexcore Technology brand, the same as stexcore.net (StexcoreBrand/kit/colors.css) */
 :root {
-    --text-color-secondary: rgb(52, 52, 52);
-    --text-color: rgb(194, 194, 194);
-    --text-color-light: rgb(255, 255, 255);
+    --brand-from: #E11D48;
+    --brand-to: #C026D3;
+    --brand-gradient: linear-gradient(135deg, var(--brand-from), var(--brand-to));
+    --color-accent: #F88BC2;
+    --color-background: #050816;
+    --color-surface: #0A1024;
+    --color-elevated: #111A35;
+    --color-border: #1C2748;
+    --color-text: #F1F4FF;
+    --color-text-secondary: #A9B4D0;
+    --color-text-muted: #7D88A6;
+    --color-hover: rgba(241, 244, 255, 0.06);
+    --color-glass: rgba(10, 16, 36, 0.85);
+    --radius: 2px;
+    color-scheme: dark;
+}
+
+/* Sora, bundled so the site never downloads fonts (OFL, see /fonts/OFL.txt) */
+@font-face {
+    font-family: Sora;
+    src: url(/fonts/sora-latin-400-normal.woff2) format("woff2");
+    font-weight: 400;
+    font-display: swap;
 }
 
 @font-face {
-    font-family: quicksand;
-    src: url(/quicksand.ttf);
+    font-family: Sora;
+    src: url(/fonts/sora-latin-600-normal.woff2) format("woff2");
+    font-weight: 600;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Sora;
+    src: url(/fonts/sora-latin-700-normal.woff2) format("woff2");
+    font-weight: 700;
+    font-display: swap;
 }
 
 @keyframes smooth {
@@ -19,9 +49,9 @@
 }
 
 * {
-    font-family: quicksand, Arial, Helvetica, sans-serif;
+    font-family: Sora, system-ui, sans-serif;
     box-sizing: border-box;
-    color: var(--text-color);
+    color: var(--color-text-secondary);
 }
 
 svg {
@@ -33,20 +63,53 @@ svg {
 }
 
 body {
-    background-color: rgb(13, 14, 16);
-    min-height: 100vh;
-    background-image: linear-gradient(
-        to top left, 
-        rgba(19, 19, 21, 0.2), 
-        #1f1f23 50%, 
-        rgba(8, 8, 9, 0.2)
-        /* #52525b, 
-        rgba(82, 82, 91, 0.2) 50%, 
-        rgba(82, 82, 91, 0.2) */
-    );
+    background-color: var(--color-background);
+    /* Faint dot grid like stexcore.net, under a soft magenta glow */
+    background-image:
+        radial-gradient(ellipse at top, rgba(192, 38, 211, 0.1), transparent 60%),
+        radial-gradient(rgba(241, 244, 255, 0.05) 1px, transparent 1px);
+    background-size: 100% 100%, 32px 32px;
     background-attachment: fixed;
     min-height: 100vh;
     margin: 0;
+}
+
+::selection {
+    background-color: rgba(192, 38, 211, 0.4);
+}
+
+/* Thin square scrollbars, red to magenta on hover, as on stexcore.net */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: rgba(169, 180, 208, 0.3);
+    background-clip: padding-box;
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+    background-image: linear-gradient(180deg, var(--brand-from), var(--brand-to));
+}
+
+/* Firefox has no such selectors; kept out of Chrome, which would drop the ones above */
+@supports not selector(::-webkit-scrollbar) {
+    html {
+        scrollbar-color: rgba(169, 180, 208, 0.3) transparent;
+    }
+
+    * {
+        scrollbar-width: thin;
+    }
 }
 
 .smooth {
@@ -54,13 +117,13 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-    color: var(--text-color-light);
+    color: var(--color-text);
 }
 
 p, button, input {
-    color: var(--text-color);
+    color: var(--color-text-secondary);
 }
 
 .text-light {
-    color: var(--text-color-light) !important;   
+    color: var(--color-text) !important;
 }

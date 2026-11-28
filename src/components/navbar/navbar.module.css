@@ -6,8 +6,8 @@
     background-color: transparent;
     border: none;
     transition: 0.2s background-color;
-    color: var(--text-color);
-    border-radius: 20px;
+    color: var(--color-text-secondary);
+    border-radius: var(--radius);
     padding: 4px 20px;
     cursor: pointer;
     text-decoration: none;
@@ -17,15 +17,15 @@
 }
 
 .nav-item.select {
-    border: 1px solid currentColor;
+    border: 1px solid var(--color-border);
 }
 
 .nav-item:hover:not(.disabled) {
-    background-color: rgba(255,255,255,0.1);
+    background-color: var(--color-hover);
 }
 
 .nav-item.disabled:hover {
-    background-color: rgba(255,255,255,0.01);
+    background-color: transparent;
 }
 
 .navbar {
@@ -34,13 +34,14 @@
     top: 0px;
     padding: 15px 15px;
     z-index: 100000;
-    border-bottom-color: 0px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid transparent;
 }
 
 .navbar.active {
     backdrop-filter: blur(15px); 
     -webkit-backdrop-filter: blur(15px);
-    border-bottom-color: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom-color: var(--color-border);
+    background-color: var(--color-glass);
     padding: 10px 15px;
 }
 
@@ -67,12 +68,12 @@
     position: absolute;
     display: none;
     flex-direction: column;
-    border: 1px solid #777;
+    border: 1px solid var(--color-border);
     box-shadow: 2px 2px 10px rgba(0,0,0,0.5);
-    border-radius: 10px;
+    border-radius: var(--radius);
     top: calc(100% + 15px);
     left: calc(100% - 94px);
-    background-color: rgba(255,255,255,0.05);
+    background-color: var(--color-glass);
     width: 100px;
     padding: 5px 0px;
     backdrop-filter: blur(15px); 
@@ -89,7 +90,7 @@
     display: block;
     position: absolute;
     border: 10px solid transparent;
-    border-bottom-color: #777;
+    border-bottom-color: var(--color-border);
     top: -20px;
     left: calc(50% - 10px);
 }
@@ -108,9 +109,23 @@
 }
 
 .popup .popup-item:hover {
-    background-color: rgba(255,255,255,0.1);
+    background-color: var(--color-hover);
 }
 
 .popup .popup-item.active {
-    background-color: rgba(255,255,255,0.15);
+    background-color: var(--color-elevated);
+}
+
+/* Phones: Sora is wider than the old font, so tighten the bar to keep every button on screen */
+@media screen and (max-width: 600px) {
+    .navbar,
+    .navbar.active {
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+
+    .nav-item {
+        padding: 4px 8px;
+        margin: 0px 1px;
+    }
 }
