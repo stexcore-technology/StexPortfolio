@@ -69,3 +69,11 @@ export const GridIcon = component$<IIconProps>((props) => (
         <svg xmlns="http://www.w3.org/2000/svg" class={className} width={size} height={size} viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5" cy="5" r="1.9"/><circle cx="12" cy="5" r="1.9"/><circle cx="19" cy="5" r="1.9"/><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/><circle cx="5" cy="19" r="1.9"/><circle cx="12" cy="19" r="1.9"/><circle cx="19" cy="19" r="1.9"/></g></svg>
     ))
 ));
+/**
+ * Opens in a new tab (Material "open in new", Apache 2.0)
+ */
+export const ExternalIcon = component$<IIconProps>((props) => (
+    Icon(props, (size, className) => (
+        <svg xmlns="http://www.w3.org/2000/svg" class={className} width={size} height={size} viewBox="0 0 24 24"><path fill="currentColor" d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3z"/></svg>
+    ))
+));

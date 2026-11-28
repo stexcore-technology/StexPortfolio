@@ -1,28 +1,28 @@
 import { $, component$, useOnDocument, useSignal, useStylesScoped$ } from "@builder.io/qwik";
 import useLang from "~/hooks/useLang";
-import { GridIcon } from "~/icons/icons";
+import { ExternalIcon, GridIcon } from "~/icons/icons";
 import styles from "./ecosystem-menu.css?inline";
 
 interface IService {
-    name: string;
+    /** Display name per language */
+    name: { es: string; en: string };
+    /** Short description per language */
     tag: { es: string; en: string };
+    /** Public URL */
     url: string;
-    /** Marks this entry as the current site: shown disabled with a "you're here" label. */
-    current?: boolean;
 }
 
-/** The Stexcore ecosystem: the main site, StexCRM, the assistant and this portfolio (same list as StexAssistant). */
+/** The other Stexcore sites (same list as StexAssistant's menu, without this portfolio). */
 const services: IService[] = [
-    { name: "Stexcore", tag: { es: "Agencia", en: "Agency" }, url: "https://stexcore.net" },
-    { name: "StexCRM", tag: { es: "CRM a medida", en: "Custom CRM" }, url: "https://stexcrm.com" },
-    { name: "Stex", tag: { es: "Asistente de IA", en: "AI assistant" }, url: "https://chat.stexcore.net" },
-    { name: "Portafolio", tag: { es: "Portafolio", en: "Portfolio" }, url: "https://portfolio.stexcore.net", current: true },
+    { name: { es: "Página principal", en: "Main website" }, tag: { es: "Servicios y contacto", en: "Services and contact" }, url: "https://stexcore.net" },
+    { name: { es: "StexCRM", en: "StexCRM" }, tag: { es: "CRM a medida", en: "Custom CRM" }, url: "https://stexcrm.com" },
+    { name: { es: "Stex", en: "Stex" }, tag: { es: "Asistente de IA", en: "AI assistant" }, url: "https://chat.stexcore.net" },
 ];
 
-const LABELS = {
-    es: { title: "Ecosistema Stexcore", subtitle: "Explora los otros servicios", here: "Estás aquí" },
-    en: { title: "Stexcore ecosystem", subtitle: "Explore our other services", here: "You're here" },
-};
+/**
+ * Menu heading, the same in both languages
+ */
+const TITLE = "Stexcore Technology";
 
 /**
  * Ecosystem switcher: a subtle app-bar button that reveals the other
@@ -44,15 +44,14 @@ export default component$(() => {
     }));
 
     const lt = lang.value.lang_type === "es" ? "es" : "en";
-    const t = LABELS[lt];
 
     return (
         <li class="ecosystem" ref={rootRef}>
             <button
                 class="trigger"
                 type="button"
-                title={t.title}
-                aria-label={t.title}
+                title={TITLE}
+                aria-label={TITLE}
                 aria-expanded={open.value}
                 onClick$={() => (open.value = !open.value)}
             >
@@ -60,28 +59,15 @@ export default component$(() => {
             </button>
 
             <div class={["popup", { active: open.value }]}>
-                <div class="popup-head">
-                    <strong>{t.title}</strong>
-                    <span>{t.subtitle}</span>
-                </div>
+                <span class="popup-head">{TITLE}</span>
                 {services.map((s) => (
-                    s.current ? (
-                        <div key={s.url} class="item current" aria-current="page">
-                            <span class="name">{s.name}</span>
-                            <span class="tag">{t.here}</span>
-                        </div>
-                    ) : (
-                        <a
-                            key={s.url}
-                            class="item"
-                            href={s.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <span class="name">{s.name}</span>
+                    <a key={s.url} class="item" href={s.url} target="_blank" rel="noopener noreferrer">
+                        <span class="text">
+                            <span class="name">{s.name[lt]}</span>
                             <span class="tag">{s.tag[lt]}</span>
-                        </a>
-                    )
+                        </span>
+                        <ExternalIcon size="md" class="external"></ExternalIcon>
+                    </a>
                 ))}
             </div>
         </li>
