@@ -44,6 +44,22 @@ interface IStar {
 const STAR_COLORS = ["#A9B4D0", "#A9B4D0", "#A9B4D0", "#A9B4D0", "#A9B4D0", "#F1F4FF", "#F88BC2", "#D1228E"];
 
 /**
+ * Coordinates run from 0 to this value on both axes (percent of the canvas)
+ */
+const MAX_COORD = 100;
+
+/**
+ * Longest step simulated at once, in seconds. A tab back from the background
+ * resumes where it was instead of jumping by all the time it was away.
+ */
+const MAX_STEP = 0.1;
+
+/**
+ * How fast a pushed star eases back to its cruise speed (per second)
+ */
+const IMPACT_FACTOR = 3;
+
+/**
  * Get range
  * @param min Min value
  * @param max Max value
@@ -51,6 +67,14 @@ const STAR_COLORS = ["#A9B4D0", "#A9B4D0", "#A9B4D0", "#A9B4D0", "#A9B4D0", "#F1
  */
 function range(min: number, max: number) {
     return (Math.random() * (max - min)) + min;
+}
+
+/**
+ * Wrap a coordinate into [0, MAX_COORD), however far it moved (toroidal space)
+ * @param value Coordinate
+ */
+function wrap(value: number) {
+    return ((value % MAX_COORD) + MAX_COORD) % MAX_COORD;
 }
 
 /**
@@ -64,9 +88,9 @@ export class Galactic {
     private stars: IStar[];
 
     /**
-     * Timer running
+     * Pending animation frame; null when stopped
      */
-    private timer: NodeJS.Timeout | null = null;
+    private frame: number | null = null;
 
     /**
      * Listenners
@@ -142,6 +166,9 @@ export class Galactic {
      * @param delta_y Delta speed y
      */
     public applyDelta(delta_x: number, delta_y: number) {
+        // A NaN here (e.g. a zero-size canvas) would stick to every star forever
+        if (!Number.isFinite(delta_x) || !Number.isFinite(delta_y)) return;
+
         for (const star of this.stars) {
             // Get depth factor
             const depthFactor = Math.pow(star.size, 3); // apply inpact depth factor
@@ -156,73 +183,61 @@ export class Galactic {
      * Get running status
      */
     public isRunning() {
-        return !!this.timer;
+        return this.frame !== null;
     }
 
     /**
-     * Initialize operations
+     * Initialize operations. Runs on animation frames, which the browser pauses
+     * while the page is hidden (another tab in front, minimized window) and keeps
+     * running for any visible window, focused or not.
      */
     public initialize() {
         // Validate if is running
-        if (this.timer) throw new Error("Galactic is already running!");
+        if (this.frame !== null) throw new Error("Galactic is already running!");
 
         // Get current time
-        let previewTime = Date.now();
-    
-        const IMPACT_FACTOR = 3;
-        const MAX_COORD = 100;
-        const MIN_COORD = 0;
-    
-        // Interval operation
-        this.timer = setInterval(() => {
-            const currentTime = Date.now();
-            const time_distance = (currentTime - previewTime) / 1000;
-    
+        let previewTime = performance.now();
+
+        const tick = (currentTime: number) => {
+            // Seconds since the last frame, capped so a long pause is one normal step
+            const time_distance = Math.min(Math.max((currentTime - previewTime) / 1000, 0), MAX_STEP);
+
             previewTime = currentTime;
-    
+
+            // Share of the gap to the cruise speed closed in this step. Unlike a
+            // linear step, it never overshoots, so speeds cannot blow up.
+            const ease = 1 - Math.exp(-IMPACT_FACTOR * time_distance);
+
             for (const star of this.stars) {
-                // Calculate difference speed
-                const diff_speed_x = star.default_speed_x - star.speed_x;
-                const diff_speed_y = star.default_speed_y - star.speed_y;
-    
-                // Apply diff_speed with impact
-                star.speed_x += diff_speed_x * (IMPACT_FACTOR * time_distance);
-                star.speed_y += diff_speed_y * (IMPACT_FACTOR * time_distance);
-    
-                // Update coors
-                star.coor_x += star.speed_x * time_distance;
-                star.coor_y += star.speed_y * time_distance;
-    
-                // Logic for toroidal effect (move to the opposite side)
-                if (star.coor_x > MAX_COORD) {
-                    star.coor_x = MIN_COORD + (star.coor_x - MAX_COORD);
-                } else if (star.coor_x < MIN_COORD) {
-                    star.coor_x = MAX_COORD - (MIN_COORD - star.coor_x);
-                }
-    
-                if (star.coor_y > MAX_COORD) {
-                    star.coor_y = MIN_COORD + (star.coor_y - MAX_COORD);
-                } else if (star.coor_y < MIN_COORD) {
-                    star.coor_y = MAX_COORD - (MIN_COORD - star.coor_y);
-                }
+                // Ease back to the cruise speed
+                star.speed_x += (star.default_speed_x - star.speed_x) * ease;
+                star.speed_y += (star.default_speed_y - star.speed_y) * ease;
+
+                // Move, coming back in on the opposite side (toroidal effect)
+                star.coor_x = wrap(star.coor_x + star.speed_x * time_distance);
+                star.coor_y = wrap(star.coor_y + star.speed_y * time_distance);
             }
-    
+
             // Emit current stars status
             this.emit("state", this.stars);
-        }, 16);
+
+            // Schedule the next frame unless a listener stopped the loop
+            if (this.frame !== null) this.frame = requestAnimationFrame(tick);
+        };
+
+        this.frame = requestAnimationFrame(tick);
     }
-    
+
     /**
      * Stop operations
      */
     public stop() {
-        if(!this.timer) throw new Error("Galactic is not running!");
+        if (this.frame === null) throw new Error("Galactic is not running!");
 
-        // Clear interval
-        clearInterval(this.timer);
+        // Cancel the next frame
+        cancelAnimationFrame(this.frame);
 
-        // Set emply
-        this.timer = null;
+        this.frame = null;
     }
 
     /**
