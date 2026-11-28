@@ -5,6 +5,7 @@ import { getProjectContent, getProjectMeta } from "~/content/projects/registry";
 import { renderMarkdown } from "~/utils/markdown";
 import visitsService from "~/services/visits.service";
 import { ORG_NAME } from "~/config/contact";
+import { PORTFOLIO_URL } from "~/config/site";
 import type { ILangType } from "~/types/lang";
 
 export const useProject = routeLoader$(async (event) => {
@@ -60,12 +61,16 @@ export const head: DocumentHead = ({ params }) => {
     const lang = params.lang as ILangType;
     const locale = meta?.locales[lang] ?? meta?.locales.en;
 
+    const siteName = lang === "es" ? "Portafolio Stexcore" : "Stexcore Portfolio";
+
     return {
-        title: locale ? `${locale.title} - ${ORG_NAME} Portfolio` : `${ORG_NAME} Portfolio`,
+        title: locale ? `${locale.title} - ${siteName}` : siteName,
         meta: [
             { name: "description", content: locale?.summary ?? "" },
             { name: "author", content: ORG_NAME },
             { name: "keywords", content: locale?.keywords ?? "" },
+            // The project's cover is its share image.
+            ...(meta?.image ? [{ property: "og:image", content: `${PORTFOLIO_URL}${meta.image}` }] : []),
         ],
     };
 };

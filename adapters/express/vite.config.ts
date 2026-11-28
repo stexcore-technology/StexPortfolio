@@ -10,6 +10,7 @@ export default extendConfig(baseConfig, () => {
         input: ["src/entry.express.tsx", "@qwik-city-plan"],
       },
     },
-    plugins: [nodeServerAdapter({ name: "express" })],
+    // No static pages and no generated sitemap: /sitemap.xml is a route (src/routes/sitemap.xml).
+    plugins: [nodeServerAdapter({ name: "express", ssg: { include: [], sitemapOutFile: null } })],
   };
 });

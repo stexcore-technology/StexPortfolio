@@ -2,12 +2,15 @@ import { component$, Slot } from "@builder.io/qwik";
 import type { ILangType } from "~/types/lang";
 import type { RequestHandler } from "@builder.io/qwik-city";
 import langService from "~/services/lang.service";
+import { ROOT_ENDPOINTS } from "~/config/site";
 
 const languages: ILangType[] = ["es", "en"];
 
 export const onRequest: RequestHandler = async ({ request, redirect, url, params }) => {
+  // Root files such as /sitemap.xml have no language
+  if (ROOT_ENDPOINTS.includes(url.pathname)) return;
 
-  // Validate current lang  
+  // Validate current lang
   if(!languages.includes(String(params.lang) as ILangType)) {
     // Accept language
     const acceptLanguage = request.headers.get("accept-language");
