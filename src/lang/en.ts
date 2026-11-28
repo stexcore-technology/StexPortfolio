@@ -3,7 +3,7 @@ import type { ILang } from "~/types/lang";
 const lang: ILang = {
     "home": {
         header: "stexcore",
-        phrase: "My goal when developing is not to have excessive dependencies."
+        phrase: "Our goal when developing is not to have excessive dependencies."
     },
     "contact": {
         contacts: {
