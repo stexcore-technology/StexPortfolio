@@ -4,9 +4,11 @@ import Project from "~/components/project/project";
 import { getProjectContent, getProjectMeta } from "~/content/projects/registry";
 import { renderMarkdown } from "~/utils/markdown";
 import visitsService from "~/services/visits.service";
+import langService from "~/services/lang.service";
 import { ORG_NAME } from "~/config/contact";
 import { PORTFOLIO_URL } from "~/config/site";
 import type { ILangType } from "~/types/lang";
+import { projectShots } from "~/utils/shots";
 
 export const useProject = routeLoader$(async (event) => {
     const slug = event.params.project;
@@ -28,10 +30,8 @@ export const useProject = routeLoader$(async (event) => {
         title: locale.title,
         description: locale.description,
         url: meta.url,
-        repo: meta.repo,
-        npm: meta.npm,
-        image: meta.image,
-        visitLabel: lang === "es" ? "Visitar sitio" : "Visit site",
+        shots: projectShots(meta, lang),
+        labels: langService.getLang(lang, "project"),
     };
 });
 
@@ -45,21 +45,21 @@ export default component$(() => {
             html={project.value.html}
             views={project.value.views}
             url={project.value.url}
-            repo={project.value.repo}
-            npm={project.value.npm}
-            image={project.value.image}
-            visitLabel={project.value.visitLabel}
+            shots={project.value.shots}
+            labels={project.value.labels}
         ></Project>
     );
 });
 
 /**
- * Head Page — built from the project metadata.
+ * Head Page — built from the project metadata. The first screenshot is the
+ * share image.
  */
 export const head: DocumentHead = ({ params }) => {
     const meta = getProjectMeta(params.project);
     const lang = params.lang as ILangType;
     const locale = meta?.locales[lang] ?? meta?.locales.en;
+    const cover = meta ? projectShots(meta, lang)[0] : undefined;
 
     const siteName = lang === "es" ? "Portafolio Stexcore" : "Stexcore Portfolio";
 
@@ -69,8 +69,14 @@ export const head: DocumentHead = ({ params }) => {
             { name: "description", content: locale?.summary ?? "" },
             { name: "author", content: ORG_NAME },
             { name: "keywords", content: locale?.keywords ?? "" },
-            // The project's cover is its share image.
-            ...(meta?.image ? [{ property: "og:image", content: `${PORTFOLIO_URL}${meta.image}` }] : []),
+            ...(cover
+                ? [
+                      { property: "og:image", content: `${PORTFOLIO_URL}${cover.large}` },
+                      { property: "og:image:width", content: "1600" },
+                      { property: "og:image:height", content: "900" },
+                      { property: "og:image:alt", content: cover.alt },
+                  ]
+                : []),
         ],
     };
 };

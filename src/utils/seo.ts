@@ -1,5 +1,5 @@
 import { projects } from "~/content/projects/registry";
-import { SITE_LANGS } from "~/config/site";
+import { PORTFOLIO_URL, SITE_LANGS } from "~/config/site";
 import { languageAlternates, localizedUrl } from "./lang-path";
 
 /**
@@ -22,6 +22,8 @@ interface SitemapPage {
     priority: string;
     /** Last change, yyyy-mm-dd */
     lastmod?: string;
+    /** Screenshots on the page, so they can show up in Google Images */
+    images?: string[];
 }
 
 /**
@@ -36,6 +38,7 @@ export function buildSitemap(): string {
             changefreq: "monthly" as const,
             priority: project.featured ? "0.8" : "0.6",
             lastmod: project.date,
+            images: project.shots.map((shot) => `${PORTFOLIO_URL}/projects/${project.slug}/${shot.name}.webp`),
         })),
         { rest: "/contact/", changefreq: "yearly", priority: "0.5" },
     ];
@@ -50,6 +53,7 @@ export function buildSitemap(): string {
                 `    <loc>${xml(localizedUrl(lang, page.rest))}</loc>`,
                 links,
                 page.lastmod ? `    <lastmod>${page.lastmod}</lastmod>` : null,
+                ...(page.images ?? []).map((image) => `    <image:image><image:loc>${xml(image)}</image:loc></image:image>`),
                 `    <changefreq>${page.changefreq}</changefreq>`,
                 `    <priority>${page.priority}</priority>`,
                 "  </url>",
@@ -61,7 +65,7 @@ export function buildSitemap(): string {
 
     return [
         '<?xml version="1.0" encoding="UTF-8"?>',
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
         ...urls,
         "</urlset>",
         "",

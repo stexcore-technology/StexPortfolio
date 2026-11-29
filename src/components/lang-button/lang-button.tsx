@@ -17,7 +17,7 @@ export default component$(() => {
                     value: "es",
                     item: (
                         <>
-                            <img width={16} height={16} src="/icons/es.png"></img>
+                            <img width={16} height={16} src="/icons/es.png" alt=""></img>
                             ES
                         </>
                     )
@@ -26,7 +26,7 @@ export default component$(() => {
                     value: "en",
                     item: (
                         <>
-                            <img width={16} height={16} src="/icons/en.png"></img>
+                            <img width={16} height={16} src="/icons/en.png" alt=""></img>
                             EN
                         </>
                     )

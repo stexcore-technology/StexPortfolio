@@ -43,6 +43,34 @@ export interface ILangProjects {
     }
 }
 
+/**
+ * Texts of a project page and of the screenshot carousels
+ */
+export interface ILangProject {
+    navbar: {
+        /** Back to the projects list */
+        back: string,
+        /** Views counter */
+        views: string,
+        /** Live site */
+        visit: string,
+        /** Stexcore's GitHub account (the projects shown are private) */
+        github: string,
+        /** WhatsApp chat */
+        whatsapp: string
+    },
+    /** Main button under the project title */
+    visit: string,
+    carousel: {
+        /** Previous screenshot */
+        prev: string,
+        /** Next screenshot */
+        next: string,
+        /** "Screenshot", followed by its number */
+        shot: string
+    }
+}
+
 export interface IHeadPage {
     title: string,
     description: string,
@@ -55,6 +83,7 @@ export interface ILang {
     "projects": ILangProjects,
     "contact": ILangContact
     "navbar:home": ILangNavbar_Home,
+    "project": ILangProject,
     "head:home": IHeadPage,
     "head:projects": IHeadPage,
     "head:contact": IHeadPage

@@ -1,58 +1,26 @@
-# StexAssistant
+## What it is
 
-**A private, self-contained AI chat with your own model running locally.**
-StexAssistant ("Stex") is the conversational assistant of the Stexcore Technology ecosystem: a streaming chat experience powered by a **local Ollama model**, deployed in full with a single command.
+Stex is Stexcore Technology's artificial intelligence assistant, at [chat.stexcore.net](https://chat.stexcore.net). It works like any chat: you type and it answers right away, in Spanish and in plain words.
 
-> In development
+## What it solves
 
----
+It shows how we bring AI into a real product open to the public: fast answers for whoever uses it, and behind the scenes spending control, secure accounts and usage limits, with nothing for anyone to set up.
 
-## ✨ What it is
+## What it does
 
-StexAssistant is a **privacy-first** AI chat: the model runs **locally** through Ollama, with no dependency on any cloud API. Your conversations never leave for third-party services, because all inference happens inside your own infrastructure.
+- Answers appear as they are written, and can be stopped at any time.
+- Lists, tables and highlighted code blocks, ready to copy.
+- Voice dictation in browsers that support it.
+- It can be used without an account with a daily limit. With an account, opened with a code sent by email and no password, the limit is higher.
+- A ring shows how much of the daily and weekly usage is left.
+- It knows who Stexcore is and how to reach us.
 
-It is designed as a self-contained piece: a Next.js front-end + an Ollama model bundled together, ready to run with a single `docker compose up`. The model is chosen entirely through environment variables.
+## Built with
 
----
-
-## 🚀 Key features
-
-- ⚡ **Streaming responses**: output is rendered token by token, with a typewriter effect.
-- 📝 **Rich markdown**: syntax-highlighted code blocks with a copy button.
-- 🔄 **Model-agnostic**: swap the model by setting `OLLAMA_MODEL` in the environment — no rebuild required.
-- 🛡️ **Hardened security**: CSP, origin checks, per-IP rate limiting, concurrency caps, and an Ollama that is **never** exposed publicly.
-- 🎨 **Silver Premium design**: shares the visual language of the Stexcore landing.
-- 📦 **Self-contained**: full deployment with a single `docker-compose`.
-
----
-
-## 🛠️ Stack
-
-| Layer        | Technology                          |
-| ------------ | ----------------------------------- |
-| Framework    | Next.js + React                     |
-| Language     | TypeScript                          |
-| Styling      | TailwindCSS                         |
-| AI model     | Ollama (local)                      |
-| Markdown     | react-markdown + remark-gfm         |
-| Highlighting | highlight.js + rehype-highlight     |
-| Deployment   | Docker / docker-compose             |
-
----
-
-## ⚡ Deployment
-
-The whole system (app + model) comes up with a single command:
-
-```bash
-cp env.example .env        # adjust if you like
-docker compose up --build
-```
-
-On first boot, the Ollama service downloads the model defined in `OLLAMA_MODEL` into a persistent volume. Subsequent boots are instant.
-
----
-
-## 📦 Status
-
-**In development.** StexAssistant is being built within Stexcore Technology, a team based in Venezuela with international clients. The documented domain is [chat.stexcore.net](https://chat.stexcore.net).
+| Part | Technology |
+|---|---|
+| Website | Next.js, React and TypeScript |
+| Design | Material UI |
+| Artificial intelligence | DeepSeek |
+| Data | PostgreSQL and Drizzle ORM |
+| Hosting | Docker, Dokploy and Cloudflare |

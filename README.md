@@ -1,92 +1,58 @@
 # Stexcore Portfolio
 
-Welcome to the repository for **Stexcore's portfolio**, a modern and lightweight tool to elegantly showcase your projects. Designed with simplicity, multilingual support, and a focus on performance, this portfolio is perfect for developers, creatives, and startups.
+Portfolio of Stexcore Technology at `portfolio.stexcore.net`, in Spanish and English. Qwik with plain CSS, no UI library: brand colors as variables in `src/global.css` (the same as stexcore.net, from `StexcoreBrand/kit/colors.css`), Sora bundled in `public/fonts`, square corners. Visits per project are counted in SQLite (`.data/database.sqlite`).
 
-## 🌀 Description
+## Pages
 
-This project combines **Qwik** with an interactive user experience to create a seamless and enjoyable navigation. The homepage features a minimalist galaxy where stars move dynamically as the mouse moves, adding a touch of interactivity while keeping performance in mind.
+- `/:lang` home, `/:lang/projects` list, `/:lang/projects/:slug` project, `/:lang/contact` contact.
+- Project page: the screenshots pass one by one at the top (every 5 s, pausing on hover or focus, never with reduced motion), the title and description below, then the project text.
+- Project cards: the same screenshots in a small carousel (arrows, dots, swipe), without autoplay.
+- `/sitemap.xml`: every page in both languages with `hreflang`, plus each project's screenshots for Google Images.
 
-The portfolio includes:
-- **Homepage**: A warm welcome with a unique design and a personal motto: _"I like to work without many dependencies."_ 
-- **Projects**: A clean and organized list showing the name, description, creation date, and views of each project.
-- **Contact**: A section with all the ways to connect with you.
-- **Project View**: Detailed information about the selected project, including its `README` documentation.
+## Install
 
-## 🌐 Main Routes
+Requires Node.js 20+ (the Docker image uses 24).
 
-The portfolio organizes its routes in a simple and accessible way:
-- `/:lang` → Homepage with the interactive galaxy.
-- `/:lang/projects` → Projects list with key details.
-- `/:lang/contact` → Contact information.
-- `/:lang/projects/:project-name` → Full details and the `README` of the selected project.
+```bash
+npm install
+npm run dev        # http://localhost:5173
+```
 
-> **Note**: This project supports two languages: **English** and **Spanish**, adapting to the user's preference.
+## Environment variables
 
-## ✨ Features
+| Variable | Use |
+|---|---|
+| `PORT` | Port of the Express server (default 3000) |
 
-- **Interactive Interface**: Dynamic design with moving stars.
-- **Multilingual**: Effortlessly switch between English and Spanish.
-- **Simplicity and Performance**: Built with minimal dependencies for a fast and scalable experience.
-- **Project Details**: Displays complete information for each project, emphasizing clarity and organization.
+## Commands
 
-## 🚀 Technologies Used
+```bash
+npm run dev        # development server
+npm run build      # client, server, type check and lint
+npm run build.types
+npm run lint
+npm run serve      # serve the build (PORT, default 3000)
+```
 
-- **Qwik**: Primary framework for ultra-fast performance.
-- **Custom CSS**: brand colors as variables in `src/global.css` (the same as stexcore.net, from `StexcoreBrand/kit/colors.css`), Sora font bundled in `public/fonts`, square corners. Logo and tab icons come from `StexcoreBrand/kit`.
-- **GitHub**: Source of the project information.
-- **Multilingual Support**: Lightweight and easily extensible implementation.
+## Adding a project
 
-## 📂 Project Structure
+Everything about a project lives in `src/content/projects/<slug>/`; no routes or components to touch.
 
-```plaintext
+1. `meta.ts`: slug, order, date, live URL, tags, title, summary, description and keywords per language, and `shots`: the screenshots in display order (the first is the cover and the share image), each with its alt text per language.
+2. `es.md` and `en.md`: the text, always with the same four sections so every project looks the same: `## Qué es`, `## Qué resuelve`, `## Qué hace`, `## Con qué está hecho` (English: What it is, What it solves, What it does, Built with). No emojis, no voseo, no countries.
+3. Screenshots in `public/projects/<slug>/`: `<name>.webp` at 1600 x 900 for the project page and `<name>-sm.webp` at 800 x 450 for the cards (16:9, cropped from the top).
+
+The project's GitHub link always goes to the account (`GITHUB_URL` in `src/config/contact.ts`): the projects shown are private.
+
+## Structure
+
+```
 src/
-│
-├── components/       # Reusable UI components.
-├── routes/
-│   ├── [lang]/       # Language-based routes.
-│   │   ├── projects/ # Projects list and details.
-│   │   ├── contact/  # Contact information.
-├── styles/           # Custom styles.
-├── translations/     # Translation files (en, es).
-└── app.tsx           # Main entry point.
+  components/        UI pieces (carousel, card-project, header-project, project, navbar...)
+  content/projects/  one folder per project (meta.ts, es.md, en.md) and registry.ts
+  config/            site address and contact details
+  lang/              interface texts (es, en)
+  routes/            pages, sitemap.xml
+  utils/             markdown, SEO, screenshot paths
+public/projects/     screenshots per project
 ```
-
-## 📝 Getting Started
-
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/stexcore/portfolio.git
-   ```
-2. Install the dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
-4. Open the project in your browser at `http://localhost:5173`.
-
-## 🎯 Next Steps
-
-- Add support for more languages.
-- Integrate a blog section for technical articles.
-- Improve accessibility and SEO.
-
-## 🧑‍💻 Contact
-
-Get in touch!
-- GitHub: [stexcore](https://github.com/stexcore)
-- Email: contacto@stexcore.net
-
-## Express Server
-
-This app has a minimal [Express server](https://expressjs.com/) implementation. After running a full build, you can preview the build using the command:
-
-```
-npm run serve
-```
-
-Then visit [http://localhost:8080/](http://localhost:8080/)
-
-Stexcore Technology :)

@@ -1,13 +1,6 @@
 import type { ILangType } from "~/types/lang";
 
 /**
- * Kind of project shown in the portfolio.
- * - "product": a deployed application/service (has a public URL).
- * - "library": a published package (npm) or developer tool.
- */
-export type ProjectType = "product" | "library";
-
-/**
  * Localized, human-readable strings for a project.
  */
 export interface IProjectLocale {
@@ -22,31 +15,35 @@ export interface IProjectLocale {
 }
 
 /**
+ * One screenshot of a project. The files live in `public/projects/<slug>/`:
+ * `<name>.webp` (1600 x 900, project page) and `<name>-sm.webp` (800 x 450, cards).
+ */
+export interface IProjectShot {
+    /** File name without extension, e.g. "01-inicio". */
+    name: string;
+    /** What the screenshot shows (alt text), per language. */
+    alt: Record<ILangType, string>;
+}
+
+/**
  * Metadata describing a single project. One per `src/content/projects/<slug>/meta.ts`.
- * Long-form content lives next to it as `es.md` / `en.md`.
+ * Long-form content lives next to it as `es.md` / `en.md`, all with the same
+ * sections, so every project page looks the same.
  */
 export interface IProjectMeta {
     /** URL slug and visits key. Derived from the folder name when not set. */
     slug: string;
-    /** Project kind, used to group/badge it. */
-    type: ProjectType;
     /** Whether to highlight it among the first/principal projects. */
     featured: boolean;
-    /** Manual ordering within its group (lower comes first). */
+    /** Manual ordering (lower comes first). */
     order: number;
-    /** Cover image path served from /public (e.g. "/projects/stexcrm.png"). */
-    image: string;
+    /** Screenshots in display order; the first one is the cover. */
+    shots: IProjectShot[];
     /** Creation/publish date in ISO format (yyyy-mm-dd). */
     date: string;
     /** Public live URL, when the project is deployed. */
     url?: string;
-    /** Source code repository URL. */
-    repo?: string;
-    /** npm package page URL, for libraries. */
-    npm?: string;
-    /** Package name, e.g. "@stexcore/indexed-db". */
-    packageName?: string;
-    /** Tech tags shown as chips. */
+    /** Main technologies (SEO keywords and the stack section). */
     tags: string[];
     /** Localized strings keyed by language. */
     locales: Record<ILangType, IProjectLocale>;

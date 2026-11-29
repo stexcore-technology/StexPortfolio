@@ -1,32 +1,78 @@
-.thumb {
-    display: block;
-    width: calc(100% + 40px);
-    height: 180px;
-    object-fit: cover;
-    margin: -20px -20px 16px;
-    background-color: var(--color-background);
-    border-bottom: 1px solid var(--color-border);
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    background-color: rgba(10, 16, 36, 0.6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    transition: background-color 0.2s, border-color 0.2s;
 }
 
-.date {
+.card:hover {
+    background-color: var(--color-surface);
+    border-color: rgba(248, 139, 194, 0.45);
+}
+
+/* Soft magenta glow that follows the mouse, as on the contact cards */
+.glow {
+    position: absolute;
+    top: var(--glow-y, -200px);
+    left: var(--glow-x, -200px);
+    width: 0;
+    height: 0;
+    border-radius: 100%;
+    background-color: rgba(192, 38, 211, 0.06);
+    box-shadow: 0 0 120px 120px rgba(192, 38, 211, 0.06);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.card:hover .glow {
+    opacity: 1;
+}
+
+/* Text area: one link to the project */
+.card :global(.body) {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 20px 20px;
+    border-top: 1px solid var(--color-border);
+    text-decoration: none;
+}
+
+.card :global(.body):focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+}
+
+.meta {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: 0px;
+    font-size: 14px;
+    color: var(--color-text-muted);
 }
 
 .visits {
-    display: flex;
-    justify-items: center;
+    display: inline-flex;
     align-items: center;
     gap: 5px;
-}
-
-.content {
-    height: 100%;
+    color: var(--color-text-muted);
 }
 
 h2 {
+    margin: 4px 0 0;
+    font-size: 22px;
+}
+
+p {
     margin: 0;
-    margin-top: 10px;
+    line-height: 1.5;
 }

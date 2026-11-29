@@ -1,63 +1,27 @@
-# StexCRM
+## What it is
 
-**A flexible CRM that adapts to your business, not the other way around.**
-Most CRMs force you to work with their fields and their structure. StexCRM lets you **define your own data** and build visual forms without writing a single line of code.
+StexCRM is a free CRM for small businesses and entrepreneurs, at [stexcrm.com](https://stexcrm.com). It runs in the browser on a computer or a phone, with nothing to install.
 
-> Live in production · [stexcrm.com](https://stexcrm.com)
+## What it solves
 
----
+Many businesses keep their customers in spreadsheets, notebooks and scattered chats, and lose sales because they follow up too late. StexCRM puts everything in one place and shows what needs doing today.
 
-## ✨ What it solves
+## What it does
 
-Traditional CRMs are rigid: if your business doesn't fit their model, you suffer. StexCRM flips the logic with a **dynamic object system**: you define what data to store and how it relates, and the platform adapts.
+- Contacts and companies, each with its history of notes, calls and meetings.
+- Sales pipeline: every deal in its stage, moved by dragging its card.
+- Follow-up tasks sorted into overdue, today and upcoming.
+- A home page with the key numbers: today's tasks, money in the pipeline, won sales and close rate.
+- Passwordless sign-in with a code sent by email.
+- Sample data in every new account, to try it before adding your own.
+- A public website with an assistant that answers questions right away.
 
----
+## Built with
 
-## 🚀 Key features
-
-- **Dynamic object system** — Define data schemas and custom fields without modifying code.
-- **Drag-and-drop form builder** — Create public forms by dragging and dropping, powered by DnD Kit.
-- **Multi-team workspaces** — Role-based access control (owner, admin, member) with isolated workspaces.
-- **Email notifications** — Configurable SMTP for OTP codes, password resets and custom alerts.
-- **Secure authentication** — Sessions with Auth.js (NextAuth v5), OTP verification and password recovery.
-- **Developer portal with API** — Tokens with granular scopes (`records:read`, `records:write`, …) for programmatic access.
-
----
-
-## 🛠️ Tech stack
-
-| Layer | Technology |
-|-------|-----------|
-| Framework | Next.js 16 (App Router) |
-| UI | Material UI v7 + MUI X Data Grid |
-| Drag & Drop | DnD Kit |
-| Authentication | Auth.js (NextAuth v5) |
-| Database | PostgreSQL + Drizzle ORM |
-| Validation | Zod |
-| Deployment | Docker + Dokploy |
-
----
-
-## 🔌 API access
-
-Each workspace can issue scoped tokens to integrate with other systems:
-
-```bash
-curl https://stexcrm.com/api/records \
-  -H "Authorization: Bearer stx_your_token_here"
-```
-
----
-
-## 🔒 Security
-
-- Password hashing with **bcrypt** (cost factor 12 for user-initiated changes).
-- Single-use OTP codes expiring in 10 minutes.
-- Attempt throttling with exponential backoff (1, 5, 10, 20, 60 minutes).
-- Functional and strictly necessary cookies only — **no tracking**.
-
----
-
-## 📦 Status
-
-**Live in production** (v1.0.0). Authentication, workspace management and the API developer portal are fully operational.
+| Part | Technology |
+|---|---|
+| Website | Next.js 16, React 19 and TypeScript |
+| Design | Material UI |
+| Data | PostgreSQL and Drizzle ORM |
+| Drag and drop | dnd-kit |
+| Hosting | Docker, Dokploy and Cloudflare |

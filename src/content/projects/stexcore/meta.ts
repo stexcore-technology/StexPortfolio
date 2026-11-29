@@ -2,25 +2,24 @@ import type { IProjectMeta } from "~/types/project";
 
 const meta: IProjectMeta = {
     slug: "stexcore",
-    type: "product",
     featured: true,
-    order: 2,
-    image: "/projects/stexcore.png",
-    date: "2026-06-27",
+    order: 1,
+    shots: [{ name: "01-inicio", alt: { es: "Página principal de stexcore.net", en: "stexcore.net home page" } }],
+    date: "2026-11-24",
     url: "https://stexcore.net",
-    tags: ["Next.js", "React", "TypeScript", "TailwindCSS", "Framer Motion", "Material UI"],
+    tags: ["Next.js", "React", "TypeScript", "Material UI", "DeepSeek"],
     locales: {
         es: {
             title: "Stexcore",
-            summary: "Organización de desarrollo de software que convierte ideas en apps, webs y sistemas reales.",
-            description: "La carta de presentación de Stexcore Technology: del concepto al lanzamiento, acompañando cada paso.",
-            keywords: "stexcore, desarrollo de software, apps móviles, flutter, next.js, nestjs, postgresql, agencia, venezuela",
+            summary: "La web de Stexcore Technology: servicios, cómo trabajamos y un asistente que responde al momento.",
+            description: "Página principal de Stexcore Technology, con una página por servicio, formulario de contacto y asistente de IA.",
+            keywords: "stexcore, desarrollo de software, páginas web, aplicaciones, automatización, inteligencia artificial, next.js, material ui",
         },
         en: {
             title: "Stexcore",
-            summary: "A software development organization that turns ideas into real apps, web platforms and systems.",
-            description: "The landing page of Stexcore Technology: from concept to launch, by your side at every step.",
-            keywords: "stexcore, software development, mobile apps, flutter, next.js, nestjs, postgresql, agency, venezuela",
+            summary: "Stexcore Technology's website: services, how we work and an assistant that answers right away.",
+            description: "Home of Stexcore Technology, with one page per service, a contact form and an AI assistant.",
+            keywords: "stexcore, software development, websites, apps, automation, artificial intelligence, next.js, material ui",
         },
     },
 };

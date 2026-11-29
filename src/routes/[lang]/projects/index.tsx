@@ -18,6 +18,7 @@ import langService from "~/services/lang.service";
 import type { ILangType } from "~/types/lang";
 import { projects, projectSlugs } from "~/content/projects/registry";
 import { formatDate } from "~/utils/text.util";
+import { projectShots } from "~/utils/shots";
 
 export const useVisits = routeLoader$(async () => {
     const records = await Promise.all(
@@ -33,7 +34,7 @@ export const useVisits = routeLoader$(async () => {
 });
 
 const PageComponent = component$(() => {
-    const lang = useLang(["navbar:home", "projects"]);
+    const lang = useLang(["navbar:home", "projects", "project"]);
 
     // Load styles
     useStylesScoped$(styles);
@@ -43,6 +44,7 @@ const PageComponent = component$(() => {
     const navigate = useNavigate();
 
     const langType = lang.value.lang_type;
+    const carousel = lang.value.project?.carousel ?? { prev: "", next: "", shot: "" };
 
     return (
         <>
@@ -78,7 +80,8 @@ const PageComponent = component$(() => {
                                     details={locale.summary}
                                     date={formatDate(project.date, langType)}
                                     views={visits.value[project.slug] ?? 0}
-                                    image={project.image}
+                                    shots={projectShots(project, langType)}
+                                    labels={carousel}
                                 ></CardProject>
                             );
                         })}
@@ -91,7 +94,7 @@ const PageComponent = component$(() => {
 
 export default component$(() => {
     return (
-        <LangProvider segments={["navbar:home", "projects"]}>
+        <LangProvider segments={["navbar:home", "projects", "project"]}>
             <PageComponent></PageComponent>
         </LangProvider>
     );

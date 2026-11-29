@@ -1,48 +1,24 @@
-# Stexcore
+## What it is
 
-**Your idea, made into real software.**
-Stexcore Technology is a software development organization that designs, builds and ships the complete product: the app, web platform or system your business needs, explained without jargon and supported at every step.
+Stexcore Technology's website, at [stexcore.net](https://stexcore.net). It presents what we do (websites, apps, automation and artificial intelligence) for small businesses, entrepreneurs and personal projects, and it is the starting point to reach us.
 
-> Live · [stexcore.net](https://stexcore.net)
+## What it solves
 
----
+Someone with an idea needs to understand quickly what we do, how we work and how to talk to us. The site sums it up on one page, with an assistant that answers questions right away and a form that goes straight to our inbox.
 
-## ✨ What it is
+## What it does
 
-Stexcore Technology is a development team working with international clients. We don't pass you from hand to hand: we design, build and launch your product end to end, and stay by your side after launch.
+- Home page with the services, how we work, projects and contact.
+- One page per service, built so Google can find it.
+- AI assistant that answers instantly about services and timelines, and opens a form when someone wants to hire us.
+- Contact form with a message limit and bot protection.
+- A glass cube with animated lava on the home page, the piece that gives the brand its identity.
 
-This site, **stexcore.net**, is our business card: the place where we show what we do and how we work.
+## Built with
 
-The core idea is simple: we take your idea and turn it into real software, using modern, proven tools chosen with care for each project.
-
----
-
-## 🚀 Services
-
-- **Mobile apps (Flutter · iOS & Android)** — A single app, smooth on iPhone and Android, ready to publish on the App Store and Google Play, with notifications, camera, maps and biometrics when needed.
-- **Web sites & platforms (Next.js)** — From your professional website to custom dashboards to run your business: fast, responsive and ready to scale.
-- **Custom systems (NestJS · PostgreSQL)** — The backend that connects your app and web under one system, able to handle thousands of users without slowing down.
-- **Online payments** — Integrations with Stripe, PayPal and MercadoPago.
-- **Integrations** — We connect your product with other tools and external services.
-- **Automated alerts** — Email, SMS and push notifications.
-- **Reports & metrics** — Dashboards to see how your business is doing.
-- **Maintenance & support** — We stay with you after launch.
-
----
-
-## 🛠️ Stack
-
-| Layer | Technology |
-|-------|-----------|
-| Mobile | Flutter (iOS & Android) |
-| Web | Next.js · React · TypeScript |
-| Backend | NestJS · Node.js |
-| Database | PostgreSQL · Drizzle ORM |
-| Infrastructure | AWS · Docker |
-| This site | Next.js · TailwindCSS · Material UI · Framer Motion |
-
----
-
-## 📦 Status
-
-**Early version live.** Stexcore Technology is available for new projects. The organization is in its early stages and grows alongside every client it works with.
+| Part | Technology |
+|---|---|
+| Website | Next.js 16, React and TypeScript |
+| Design | Material UI |
+| Assistant | DeepSeek |
+| Hosting | Docker, Dokploy and Cloudflare |

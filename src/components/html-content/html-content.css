@@ -4,6 +4,26 @@
   color: var(--color-text);
 }
 
+/* Every project text has the same sections; each one opens with an h2 */
+.content-html h2 {
+  margin: 40px 0 12px;
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.content-html article > h2:first-child {
+  margin-top: 8px;
+}
+
+.content-html p,
+.content-html li {
+  line-height: 1.7;
+}
+
+.content-html li::marker {
+  color: var(--color-accent);
+}
+
 .content-html pre {
   background-color: var(--color-surface);
   color: var(--color-text-secondary);

@@ -16,21 +16,21 @@ const lang: ILang = {
                 tooltip: "Contact us by email"
             },
             github: {
-                label: "Github",
-                tooltip: "Contact us on Github"
+                label: "GitHub",
+                tooltip: "Stexcore on GitHub"
             }
         }
     },
     "projects": {
         header: {
             title: "Projects",
-            description: "Products from the Stexcore ecosystem and a few open-source libraries.",
+            description: "Products we built at Stexcore: websites, apps and tools with artificial intelligence.",
         }
     },
     "navbar:home": {
         navbar: {
             back: {
-                tooltip: "Go to back"
+                tooltip: "Go back"
             },
             contact: {
                 label: "Contact",
@@ -40,6 +40,21 @@ const lang: ILang = {
                 label: "Projects",
                 tooltip: "All projects"
             }
+        }
+    },
+    "project": {
+        navbar: {
+            back: "Back to projects",
+            views: "Views of this page",
+            visit: "Visit the site",
+            github: "Stexcore on GitHub",
+            whatsapp: "Message us on WhatsApp"
+        },
+        visit: "Visit site",
+        carousel: {
+            prev: "Previous screenshot",
+            next: "Next screenshot",
+            shot: "Screenshot"
         }
     },
     "head:home": {
@@ -56,7 +71,7 @@ const lang: ILang = {
     },
     "head:projects": {
         title: "Projects - Portfolio Stexcore",
-        description: "Explore Stexcore Technology products and libraries: web platforms, backend systems, real-time SaaS, and open-source tools.",
+        description: "Stexcore Technology projects: the Stexcore website, the Stex assistant, StexCRM and MeowiTV, with screenshots and how they are built.",
         author: "Stexcore Technology",
         keywords: "portfolio, developments, projects, typescript, next.js, qwik, backend, api, saas, crm"
     }

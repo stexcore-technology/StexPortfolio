@@ -1,26 +1,29 @@
 import type { IProjectMeta } from "~/types/project";
 
+// The folder keeps its old name so the address Google already knows stays the same
 const meta: IProjectMeta = {
     slug: "stexassistant",
-    type: "product",
-    featured: false,
-    order: 11,
-    image: "/projects/stexassistant.png",
-    date: "2026-06-15",
+    featured: true,
+    order: 2,
+    shots: [
+        { name: "01-bienvenida", alt: { es: "Pantalla de bienvenida de Stex", en: "Stex welcome screen" } },
+        { name: "02-conversacion", alt: { es: "Conversación con Stex", en: "A conversation with Stex" } },
+    ],
+    date: "2026-06-03",
     url: "https://chat.stexcore.net",
-    tags: ["Next.js", "React", "Ollama", "TailwindCSS", "TypeScript", "Docker"],
+    tags: ["Next.js", "React", "TypeScript", "Material UI", "PostgreSQL", "DeepSeek"],
     locales: {
         es: {
-            title: "StexAssistant",
-            summary: "Chat de IA autoalojado y privado, con un modelo Ollama local. Sin nube, todo en un solo docker-compose.",
-            description: "Asistente de IA privado y autocontenido, impulsado por un modelo Ollama local.",
-            keywords: "asistente de IA, chat IA, Ollama, IA local, autoalojado, privacidad, Next.js, Docker, Stexcore",
+            title: "Stex",
+            summary: "El chat de inteligencia artificial de Stexcore: responde al momento y explica con claridad.",
+            description: "Asistente de IA en chat.stexcore.net, con respuestas en tiempo real, código resaltado, dictado por voz y cuentas sin contraseña.",
+            keywords: "stex, asistente de ia, chat, inteligencia artificial, deepseek, next.js, stexcore",
         },
         en: {
-            title: "StexAssistant",
-            summary: "Privacy-first, self-hosted AI chat powered by a local Ollama model. No cloud, all in one docker-compose.",
-            description: "A private, self-contained AI assistant powered by a local Ollama model.",
-            keywords: "AI assistant, AI chat, Ollama, local AI, self-hosted, privacy, Next.js, Docker, Stexcore",
+            title: "Stex",
+            summary: "Stexcore's AI chat: it answers right away and explains things clearly.",
+            description: "AI assistant at chat.stexcore.net, with real-time answers, highlighted code, voice dictation and passwordless accounts.",
+            keywords: "stex, ai assistant, chat, artificial intelligence, deepseek, next.js, stexcore",
         },
     },
 };
