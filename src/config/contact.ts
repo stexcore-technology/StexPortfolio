@@ -6,11 +6,11 @@
 /** Organization display name. */
 export const ORG_NAME = "Stexcore Technology";
 
-/** Business phone (United States line). */
-export const PHONE = "+1 347 637 6624";
+/** Business phone, also on WhatsApp. */
+export const PHONE = "+58 422 148 6931";
 
 /** Phone in international digits-only form, for tel:/wa.me links. */
-export const PHONE_DIGITS = "13476376624";
+export const PHONE_DIGITS = "584221486931";
 
 /** WhatsApp deep link. */
 export const WHATSAPP_URL = `https://wa.me/${PHONE_DIGITS}`;
