@@ -6,6 +6,7 @@ const meta: IProjectMeta = {
     order: 1,
     shots: [{ name: "01-inicio", alt: { es: "Página principal de stexcore.net", en: "stexcore.net home page" } }],
     date: "2026-11-24",
+    updated: "2026-11-29",
     url: "https://stexcore.net",
     tags: ["Next.js", "React", "TypeScript", "Material UI", "DeepSeek"],
     locales: {

@@ -15,6 +15,7 @@ const meta: IProjectMeta = {
         { name: "08-registro", alt: { es: "Alta de la cuenta", en: "Account setup" } },
     ],
     date: "2026-11-28",
+    updated: "2026-11-29",
     url: "https://stexcrm.com",
     tags: ["Next.js", "React", "TypeScript", "Material UI", "PostgreSQL", "Drizzle ORM"],
     locales: {

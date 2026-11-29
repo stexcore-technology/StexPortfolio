@@ -30,14 +30,16 @@ interface SitemapPage {
  * Sitemap of every page in every language, each with its language versions
  */
 export function buildSitemap(): string {
+    // The list changes whenever a project page does
+    const listUpdated = projects.map((project) => project.updated).sort().at(-1);
     const pages: SitemapPage[] = [
         { rest: "/", changefreq: "monthly", priority: "1.0" },
-        { rest: "/projects/", changefreq: "monthly", priority: "0.9" },
+        { rest: "/projects/", changefreq: "monthly", priority: "0.9", lastmod: listUpdated },
         ...projects.map((project) => ({
             rest: `/projects/${project.slug}/`,
             changefreq: "monthly" as const,
             priority: project.featured ? "0.8" : "0.6",
-            lastmod: project.date,
+            lastmod: project.updated,
             images: project.shots.map((shot) => `${PORTFOLIO_URL}/projects/${project.slug}/${shot.name}.webp`),
         })),
         { rest: "/contact/", changefreq: "yearly", priority: "0.5" },

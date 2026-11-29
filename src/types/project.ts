@@ -39,8 +39,10 @@ export interface IProjectMeta {
     order: number;
     /** Screenshots in display order; the first one is the cover. */
     shots: IProjectShot[];
-    /** Creation/publish date in ISO format (yyyy-mm-dd). */
+    /** Creation/publish date in ISO format (yyyy-mm-dd), shown on the card. */
     date: string;
+    /** Last change of the project page (text or screenshots), yyyy-mm-dd; the sitemap's lastmod. */
+    updated: string;
     /** Public live URL, when the project is deployed. */
     url?: string;
     /** Main technologies (SEO keywords and the stack section). */

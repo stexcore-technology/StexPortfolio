@@ -11,6 +11,7 @@ const meta: IProjectMeta = {
         { name: "04-entrar", alt: { es: "Inicio de sesión de MeowiTV", en: "MeowiTV sign-in" } },
     ],
     date: "2026-11-15",
+    updated: "2026-11-29",
     url: "https://meowi.tv",
     tags: ["React", "Vite", "TypeScript", "Material UI", "Express", "PostgreSQL"],
     locales: {

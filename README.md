@@ -38,7 +38,7 @@ npm run serve      # serve the build (PORT, default 3000)
 
 Everything about a project lives in `src/content/projects/<slug>/`; no routes or components to touch.
 
-1. `meta.ts`: slug, order, date, live URL, tags, title, summary, description and keywords per language, and `shots`: the screenshots in display order (the first is the cover and the share image), each with its alt text per language.
+1. `meta.ts`: slug, order, date, `updated` (last change of the page, used by the sitemap; set it whenever the text or screenshots change), live URL, tags, title, summary, description and keywords per language, and `shots`: the screenshots in display order (the first is the cover and the share image), each with its alt text per language.
 2. `es.md` and `en.md`: the text, always with the same four sections so every project looks the same: `## Qué es`, `## Qué resuelve`, `## Qué hace`, `## Con qué está hecho` (English: What it is, What it solves, What it does, Built with). No emojis, no voseo, no countries.
 3. Screenshots in `public/projects/<slug>/`: `<name>.webp` at 1600 x 900 for the project page and `<name>-sm.webp` at 800 x 450 for the cards (16:9, cropped from the top).
 
