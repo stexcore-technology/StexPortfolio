@@ -38,8 +38,13 @@ export default new class LangService {
         return lang[segment];
     }
 
-    public getPreferredLanguage(acceptLanguage: string): string {
-        if (!acceptLanguage) return "en"; // Idioma predeterminado
+    /**
+     * First language of the visitor that the site has; Spanish (the main
+     * version, x-default in the sitemap) when there is none, e.g. for Google
+     * @param acceptLanguage - Accept-Language header
+     */
+    public getPreferredLanguage(acceptLanguage: string): ILangType {
+        if (!acceptLanguage) return "es";
       
         // Dividir el encabezado en idiomas y prioridades
         const languages = acceptLanguage.split(",").map((lang) => {
@@ -50,8 +55,9 @@ export default new class LangService {
         // Ordenar por prioridad descendente
         languages.sort((a, b) => b.priority - a.priority);
       
-        // Retornar solo el idioma principal
-        return languages[0]?.language || "en";
+        // Only languages the site has: anything else would redirect to a page that does not exist
+        const supported = languages.find((lang) => lang.language === "es" || lang.language === "en");
+        return (supported?.language as ILangType | undefined) ?? "es";
     }
     
 }

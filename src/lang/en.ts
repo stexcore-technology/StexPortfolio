@@ -55,6 +55,11 @@ const lang: ILang = {
             prev: "Previous screenshot",
             next: "Next screenshot",
             shot: "Screenshot"
+        },
+        notFound: {
+            title: "This project is no longer here",
+            body: "We took it out of the portfolio or its address changed.",
+            link: "See all projects"
         }
     },
     "head:home": {

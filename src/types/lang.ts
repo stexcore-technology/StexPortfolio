@@ -68,6 +68,12 @@ export interface ILangProject {
         next: string,
         /** "Screenshot", followed by its number */
         shot: string
+    },
+    /** Page of a project that is no longer in the portfolio */
+    notFound: {
+        title: string,
+        body: string,
+        link: string
     }
 }
 

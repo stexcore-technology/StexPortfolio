@@ -15,7 +15,7 @@ interface IService {
 /** The other Stexcore sites (same list as StexAssistant's menu, without this portfolio). */
 const services: IService[] = [
     { name: { es: "Página principal", en: "Main website" }, tag: { es: "Servicios y contacto", en: "Services and contact" }, url: "https://stexcore.net" },
-    { name: { es: "StexCRM", en: "StexCRM" }, tag: { es: "CRM a medida", en: "Custom CRM" }, url: "https://stexcrm.com" },
+    { name: { es: "StexCRM", en: "StexCRM" }, tag: { es: "CRM gratis", en: "Free CRM" }, url: "https://stexcrm.com" },
     { name: { es: "Stex", en: "Stex" }, tag: { es: "Asistente de IA", en: "AI assistant" }, url: "https://chat.stexcore.net" },
 ];
 

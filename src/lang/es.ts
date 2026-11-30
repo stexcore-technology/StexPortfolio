@@ -55,6 +55,11 @@ const lang: ILang = {
             prev: "Captura anterior",
             next: "Captura siguiente",
             shot: "Captura"
+        },
+        notFound: {
+            title: "Este proyecto ya no está",
+            body: "Lo retiramos del portafolio o la dirección cambió.",
+            link: "Ver todos los proyectos"
         }
     },
     "head:home": {
