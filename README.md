@@ -1,6 +1,6 @@
 # Stexcore Portfolio
 
-Portfolio of Stexcore Technology at `portfolio.stexcore.net`, in Spanish and English. Qwik with plain CSS, no UI library: brand colors as variables in `src/global.css` (the same as stexcore.net, from `StexcoreBrand/kit/colors.css`), Sora bundled in `public/fonts`, square corners. Light mode like stexcore.net, StexCRM and Stex: the home is a full-screen pink band (`data-surface="lava"`) with white stars and the animated STEXCORE title; every other page is white. Visits per project are counted in SQLite (`.data/database.sqlite`) for internal stats only; the site does not show them.
+Portfolio of Stexcore Technology at `portfolio.stexcore.net`, in Spanish and English. Qwik with plain CSS, no UI library: brand colors as variables in `src/global.css` (the same as stexcore.net, from `StexcoreBrand/kit/colors.css`), Sora bundled in `public/fonts`, square corners. Light mode like stexcore.net, StexCRM and Stex: the home is a full-screen pink band (`data-surface="lava"`) with our project logos floating in white around the animated STEXCORE title; every other page is white. Visits per project are counted in SQLite (`.data/database.sqlite`) for internal stats only; the site does not show them.
 
 ## Pages
 
