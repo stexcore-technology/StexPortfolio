@@ -39,9 +39,9 @@ interface IStar {
 }
 
 /**
- * Star colors from the brand: mostly soft blue-white, a few pink and magenta
+ * Star colors on the pink band: mostly white, a few soft pinks
  */
-const STAR_COLORS = ["#A9B4D0", "#A9B4D0", "#A9B4D0", "#A9B4D0", "#A9B4D0", "#F1F4FF", "#F88BC2", "#D1228E"];
+const STAR_COLORS = ["#FFFFFF", "#FFFFFF", "#FFFFFF", "#FFFFFF", "#FFFFFF", "#FFE4F1", "#FBCFE8", "#F5D0FE"];
 
 /**
  * Coordinates run from 0 to this value on both axes (percent of the canvas)

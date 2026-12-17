@@ -16,12 +16,6 @@ function Icon({ size: sizeIcon = "lg", class: className }: IIconProps, callback:
     return callback(size, className);
 }
 
-export const EyeIcon = component$<IIconProps>((props) => {
-    return Icon(props, (size, className) => (
-        <svg xmlns="http://www.w3.org/2000/svg" class={className} width={size} height={size} viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"><path d="M3.182 12.808C4.233 14.613 7.195 18.81 12 18.81c4.813 0 7.77-4.199 8.82-6.002a1.6 1.6 0 0 0-.001-1.615C19.769 9.389 16.809 5.19 12 5.19s-7.768 4.197-8.818 6.001a1.6 1.6 0 0 0 0 1.617Z" /><path d="M12 14.625a2.625 2.625 0 1 0 0-5.25a2.625 2.625 0 0 0 0 5.25Z" /></g></svg>
-    ));
-})
-
 export const BackIcon = component$<IIconProps>((props) => (
     Icon(props, (size, className) => (
         <svg xmlns="http://www.w3.org/2000/svg" class={className} width={size} height={size} viewBox="0 0 24 24"><path fill="currentColor" d="M19 11H7.83l4.88-4.88c.39-.39.39-1.03 0-1.42a.996.996 0 0 0-1.41 0l-6.59 6.59a.996.996 0 0 0 0 1.41l6.59 6.59a.996.996 0 1 0 1.41-1.41L7.83 13H19c.55 0 1-.45 1-1s-.45-1-1-1"/></svg>

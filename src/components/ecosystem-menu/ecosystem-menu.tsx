@@ -58,7 +58,7 @@ export default component$(() => {
                 <GridIcon></GridIcon>
             </button>
 
-            <div class={["popup", { active: open.value }]}>
+            <div class={["popup", { active: open.value }]} data-surface="light">
                 <span class="popup-head">{TITLE}</span>
                 {services.map((s) => (
                     <a key={s.url} class="item" href={s.url} target="_blank" rel="noopener noreferrer">

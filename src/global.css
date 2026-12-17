@@ -3,21 +3,39 @@
     --brand-from: #E11D48;
     --brand-to: #C026D3;
     --brand-gradient: linear-gradient(135deg, var(--brand-from), var(--brand-to));
-    /* Light version of the gradient, from the top face of the S-cube; for text */
-    --brand-light-from: #FF6B88;
-    --brand-light-to: #F0ABFC;
-    --color-accent: #F88BC2;
-    --color-background: #050816;
-    --color-surface: #0A1024;
-    --color-elevated: #111A35;
-    --color-border: #1C2748;
-    --color-text: #F1F4FF;
-    --color-text-secondary: #A9B4D0;
-    --color-text-muted: #7D88A6;
-    --color-hover: rgba(241, 244, 255, 0.06);
-    --color-glass: rgba(10, 16, 36, 0.85);
     --radius: 2px;
-    color-scheme: dark;
+    color-scheme: light;
+}
+
+/* Light mode, like stexcore.net, StexCRM and Stex: white, night-blue text, deep magenta accents */
+:root,
+[data-surface="light"] {
+    --color-accent: #A21CAF;
+    --color-background: #FFFFFF;
+    --color-surface: #FFFFFF;
+    --color-elevated: #F5F0F7;
+    --color-border: #E4E6ED;
+    --color-text: #0A1024;
+    --color-text-secondary: #4A5578;
+    --color-text-muted: #5C6785;
+    --color-hover: rgba(10, 16, 36, 0.05);
+    --color-glass: rgba(255, 255, 255, 0.92);
+    --shadow-float: 0 12px 30px rgba(10, 16, 36, 0.12);
+    --logo-filter: none;
+}
+
+/* Pink band (the home): the brand gradient with white text, logo and buttons */
+[data-surface="lava"] {
+    --color-accent: #FFFFFF;
+    --color-text: #FFFFFF;
+    --color-text-secondary: #FFFFFF;
+    --color-text-muted: rgba(255, 255, 255, 0.85);
+    --color-hover: rgba(255, 255, 255, 0.14);
+    --color-border: rgba(255, 255, 255, 0.45);
+    --logo-filter: brightness(0) invert(1);
+    background-image:
+        radial-gradient(90% 60% at 50% 115%, rgba(5, 8, 22, 0.35), transparent),
+        linear-gradient(135deg, var(--brand-to), var(--brand-from));
 }
 
 /* Sora, bundled so the site never downloads fonts (OFL, see /fonts/OFL.txt) */
@@ -67,18 +85,19 @@ svg {
 
 body {
     background-color: var(--color-background);
-    /* Faint dot grid like stexcore.net, under a soft magenta glow */
+    /* Faint dot grid like stexcore.net, under soft red and magenta light in the corners */
     background-image:
-        radial-gradient(ellipse at top, rgba(192, 38, 211, 0.1), transparent 60%),
-        radial-gradient(rgba(241, 244, 255, 0.05) 1px, transparent 1px);
-    background-size: 100% 100%, 32px 32px;
+        radial-gradient(60vmax 60vmax at 0% 0%, rgba(225, 29, 72, 0.07), transparent 70%),
+        radial-gradient(55vmax 55vmax at 100% 25%, rgba(192, 38, 211, 0.08), transparent 70%),
+        radial-gradient(rgba(10, 16, 36, 0.06) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 32px 32px;
     background-attachment: fixed;
     min-height: 100vh;
     margin: 0;
 }
 
 ::selection {
-    background-color: rgba(192, 38, 211, 0.4);
+    background-color: rgba(192, 38, 211, 0.25);
 }
 
 /* Thin square scrollbars, red to magenta on hover, as on stexcore.net */
@@ -93,7 +112,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-    background-color: rgba(169, 180, 208, 0.3);
+    background-color: rgba(74, 85, 120, 0.3);
     background-clip: padding-box;
     border: 2px solid transparent;
     border-radius: var(--radius);
@@ -107,7 +126,7 @@ body {
 /* Firefox has no such selectors; kept out of Chrome, which would drop the ones above */
 @supports not selector(::-webkit-scrollbar) {
     html {
-        scrollbar-color: rgba(169, 180, 208, 0.3) transparent;
+        scrollbar-color: rgba(74, 85, 120, 0.3) transparent;
     }
 
     * {

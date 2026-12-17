@@ -4,15 +4,15 @@
     flex-direction: column;
     height: 100%;
     overflow: hidden;
-    background-color: rgba(10, 16, 36, 0.6);
+    background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
-    transition: background-color 0.2s, border-color 0.2s;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .card:hover {
-    background-color: var(--color-surface);
-    border-color: rgba(248, 139, 194, 0.45);
+    border-color: rgba(192, 38, 211, 0.35);
+    box-shadow: var(--shadow-float);
 }
 
 /* Soft magenta glow that follows the mouse, as on the contact cards */
@@ -53,17 +53,7 @@
 }
 
 .meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     font-size: 14px;
-    color: var(--color-text-muted);
-}
-
-.visits {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
     color: var(--color-text-muted);
 }
 

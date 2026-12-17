@@ -51,9 +51,9 @@
     width: 40px;
     height: 40px;
     padding: 0;
-    border: 1px solid rgba(241, 244, 255, 0.18);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius);
-    background-color: rgba(5, 8, 22, 0.6);
+    background-color: rgba(255, 255, 255, 0.85);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     cursor: pointer;
@@ -67,7 +67,7 @@
 }
 
 .arrow:hover {
-    background-color: rgba(5, 8, 22, 0.85);
+    background-color: #FFFFFF;
 }
 
 .arrow:focus-visible,
@@ -115,7 +115,7 @@
     width: 8px;
     height: 8px;
     border-radius: var(--radius);
-    background-color: rgba(241, 244, 255, 0.45);
+    background-color: rgba(10, 16, 36, 0.25);
     transition: width 0.2s, background-color 0.2s;
 }
 

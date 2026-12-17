@@ -5,13 +5,11 @@ const meta: IProjectMeta = {
     featured: true,
     order: 4,
     shots: [
-        { name: "01-inicio", alt: { es: "Inicio de MeowiTV con canales en vivo", en: "MeowiTV home with live channels" } },
-        { name: "02-reproductor", alt: { es: "Reproductor con la lista de canales", en: "Player with the channel strip" } },
         { name: "03-bienvenida", alt: { es: "Bienvenida de MeowiTV", en: "MeowiTV welcome screen" } },
         { name: "04-entrar", alt: { es: "Inicio de sesión de MeowiTV", en: "MeowiTV sign-in" } },
     ],
     date: "2026-11-15",
-    updated: "2026-11-29",
+    updated: "2026-12-16",
     url: "https://meowi.tv",
     tags: ["React", "Vite", "TypeScript", "Material UI", "Express", "PostgreSQL"],
     locales: {

@@ -12,9 +12,9 @@
     }
 }
 
-/* Opening container: the title in white, as in the Stexcore logo */
+/* Opening container: the title in white on the pink band */
 .present {
-    -webkit-text-stroke: 1px rgba(241, 244, 255, 0.3);
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.35);
     animation: opening-present 3s ease-in-out both;
     text-align: center;
     background-color: var(--color-text);

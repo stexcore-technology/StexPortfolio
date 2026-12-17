@@ -4,8 +4,8 @@
   "short_name": "Stexcore",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#050816",
-  "theme_color": "#050816",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "description": "Portfolio of Stexcore Technology — products and projects.",
   "icons": [
     {

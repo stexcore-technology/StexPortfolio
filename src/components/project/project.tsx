@@ -1,11 +1,10 @@
 import { component$ } from "@builder.io/qwik";
 import { useNavigate } from "@builder.io/qwik-city";
 import { GITHUB_URL, WHATSAPP_URL } from "~/config/contact";
-import { BackIcon, EyeIcon, GithubIcon, GlobeIcon, WhatsappIcon } from "~/icons/icons";
+import { BackIcon, GithubIcon, GlobeIcon, WhatsappIcon } from "~/icons/icons";
 import LangProvider from "~/providers/lang.provider";
 import type { ILangProject } from "~/types/lang";
 import type { IShotView } from "~/utils/shots";
-import { formatViews } from "~/utils/text.util";
 import Box from "../box/box";
 import ContentProject from "../content-project/content-project";
 import EcosystemMenu from "../ecosystem-menu/ecosystem-menu";
@@ -21,7 +20,6 @@ interface IProjectProps {
     description: string;
     /** Project text, already rendered from markdown */
     html: string;
-    views: number;
     /** Public live site URL */
     url?: string;
     /** Screenshots for the hero carousel */
@@ -44,9 +42,6 @@ export default component$<IProjectProps>((props) => {
                 <IconButton q:slot="start" onClick$={() => navigate("..")} title={nav.back}>
                     <BackIcon></BackIcon>
                 </IconButton>
-                <NavItem title={nav.views} disabled>
-                    <EyeIcon></EyeIcon> {formatViews(props.views)}
-                </NavItem>
                 {props.url && (
                     <NavItem href={props.url} title={nav.visit}>
                         <GlobeIcon></GlobeIcon>

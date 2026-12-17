@@ -51,7 +51,6 @@ export interface ILangProject {
         /** Back to the projects list */
         back: string,
         /** Views counter */
-        views: string,
         /** Live site */
         visit: string,
         /** Stexcore's GitHub account (the projects shown are private) */

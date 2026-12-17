@@ -15,7 +15,7 @@ const PageComponent = component$(() => {
   const lang = useLang(["home", "navbar:home"]);
 
   return (
-    <main class={styles["home"]}>
+    <main class={styles["home"]} data-surface="lava">
       <img
         class={[styles["brand"], "smooth"]}
         src="/brand/logo-inline.svg"

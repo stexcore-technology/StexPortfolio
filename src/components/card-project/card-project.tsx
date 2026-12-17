@@ -1,7 +1,5 @@
 import { $, component$, useStylesScoped$ } from "@builder.io/qwik";
 import { Link } from "@builder.io/qwik-city";
-import { EyeIcon } from "~/icons/icons";
-import { formatViews } from "~/utils/text.util";
 import type { IShotView } from "~/utils/shots";
 import Carousel from "../carousel/carousel";
 import styles from "./card-project.css?inline";
@@ -13,7 +11,6 @@ interface ICardProjectProps {
     href: string;
     title: string;
     details: string;
-    views: number;
     /** Screenshots, the first one is the cover */
     shots: IShotView[];
     /** Carousel labels, already translated */
@@ -21,8 +18,8 @@ interface ICardProjectProps {
 }
 
 /**
- * Project card: its screenshots in a small carousel and the name, summary,
- * date and views below. The whole text area opens the project; the soft
+ * Project card: its screenshots in a small carousel and the name, summary
+ * and date below. The whole text area opens the project; the soft
  * magenta glow follows the mouse, as on the other cards.
  */
 export default component$<ICardProjectProps>((props) => {
@@ -48,12 +45,7 @@ export default component$<ICardProjectProps>((props) => {
                 shotLabel={props.labels.shot}
             ></Carousel>
             <Link href={props.href} prefetch={false} class="body">
-                <span class="meta">
-                    {props.date}
-                    <span class="visits">
-                        <EyeIcon size="md"></EyeIcon> {formatViews(props.views)}
-                    </span>
-                </span>
+                <span class="meta">{props.date}</span>
                 <h2>{props.title}</h2>
                 <p>{props.details}</p>
             </Link>

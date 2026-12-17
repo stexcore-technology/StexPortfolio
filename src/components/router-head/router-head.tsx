@@ -43,7 +43,7 @@ export const RouterHead = component$(() => {
       <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
       <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
       <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-      <meta name="theme-color" content="#050816" />
+      <meta name="theme-color" content="#FFFFFF" />
 
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content={SITE_NAME[pageLang]} />

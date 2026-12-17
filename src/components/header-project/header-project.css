@@ -24,7 +24,7 @@
 .shade-bottom {
     bottom: 0;
     height: 25%;
-    background-image: linear-gradient(to top, var(--color-background), rgba(5, 8, 22, 0));
+    background-image: linear-gradient(to top, var(--color-background), rgba(255, 255, 255, 0));
 }
 
 .intro {
@@ -53,18 +53,18 @@
         margin-top: -71px;
     }
 
-    /* Dark band behind the top bar: hides the screenshot's own header so both never mix */
+    /* White band behind the top bar: hides the screenshot's own header so both never mix */
     .shade-top {
         display: block;
         top: 0;
         height: 210px;
-        background-image: linear-gradient(to bottom, rgb(5, 8, 22) 0, rgba(5, 8, 22, 0.9) 76px, rgba(5, 8, 22, 0) 210px);
+        background-image: linear-gradient(to bottom, #FFFFFF 0, #FFFFFF 72px, rgba(255, 255, 255, 0.85) 110px, rgba(255, 255, 255, 0) 210px);
     }
 
-    /* Dark enough under the title even on bright screenshots */
+    /* Light enough under the title even on pink screenshots */
     .shade-bottom {
         height: 45%;
-        background-image: linear-gradient(to top, var(--color-background) 0, rgba(5, 8, 22, 0.94) 26%, rgba(5, 8, 22, 0.55) 60%, rgba(5, 8, 22, 0));
+        background-image: linear-gradient(to top, var(--color-background) 0, rgba(255, 255, 255, 0.94) 26%, rgba(255, 255, 255, 0.55) 60%, rgba(255, 255, 255, 0));
     }
 
     /* Title over the faded bottom of the screenshot, lined up with the text column (900px) */
@@ -94,8 +94,9 @@
     transition: filter 0.2s ease;
 }
 
+/* :global reaches the icon, which is its own component */
 .visit-btn,
-.visit-btn * {
+.visit-btn :global(*) {
     color: #FFFFFF;
 }
 

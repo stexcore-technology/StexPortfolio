@@ -45,7 +45,7 @@ export const NavSelect = component$<INavSelect>(({ value, title, disabled, optio
                 <button class={[styles["nav-item"], styles["select"], { [styles["disabled"]]: disabled }]} title={title} onClick$={toogleOpen}>
                     {valueLabel}
                 </button>
-                <div class={[styles["popup"], { [styles["active"]]: open.value }]}>
+                <div class={[styles["popup"], { [styles["active"]]: open.value }]} data-surface="light">
                     {options.map((optItem) => (
                         <button  
                             key={optItem.value}

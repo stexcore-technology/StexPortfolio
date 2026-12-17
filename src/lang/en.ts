@@ -3,7 +3,7 @@ import type { ILang } from "~/types/lang";
 const lang: ILang = {
     "home": {
         header: "stexcore",
-        phrase: "Our goal when developing is not to have excessive dependencies."
+        phrase: "Websites, apps and AI your business actually uses."
     },
     "contact": {
         contacts: {
@@ -45,7 +45,6 @@ const lang: ILang = {
     "project": {
         navbar: {
             back: "Back to projects",
-            views: "Views of this page",
             visit: "Visit the site",
             github: "Stexcore on GitHub",
             whatsapp: "Message us on WhatsApp"

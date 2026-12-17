@@ -29,13 +29,13 @@ export const useProject = routeLoader$(async (event) => {
     }
 
     const html = renderMarkdown(getProjectContent(slug, lang) ?? "");
-    const visit = await visitsService.incrementVisit(slug);
+    // Still counted for internal stats; the count is no longer shown
+    await visitsService.incrementVisit(slug);
     const locale = meta.locales[lang];
 
     return {
         found: true as const,
         html,
-        views: visit.count_visit,
         title: locale.title,
         description: locale.description,
         url: meta.url,
@@ -79,7 +79,6 @@ export default component$(() => {
             title={data.title}
             description={data.description}
             html={data.html}
-            views={data.views}
             url={data.url}
             shots={data.shots}
             labels={data.labels}

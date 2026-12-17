@@ -43,8 +43,9 @@
     background-color: var(--color-hover);
 }
 
-/* Logo with name in the top left corner, level with the menus on the right */
+/* Logo with name in the top left corner, level with the menus on the right; white on the pink band */
 .brand {
+    filter: var(--logo-filter);
     position: fixed;
     top: 13px;
     left: 14px;
@@ -53,15 +54,12 @@
     height: 28px;
 }
 
-/* Phrase filled with the light brand gradient; fit-content keeps both ends of it on the text */
+/* Phrase under the title, in white on the pink band */
 .typegraphy {
-    width: fit-content;
     margin: 30px 20px;
     text-align: center;
-    color: transparent;
-    background-image: linear-gradient(90deg, var(--brand-light-from), var(--brand-light-to));
-    background-clip: text;
-    -webkit-background-clip: text;
+    font-size: 18px;
+    color: var(--color-text);
 }
 
 .lang-content {

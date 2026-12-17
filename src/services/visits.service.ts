@@ -3,14 +3,6 @@ import Visit from "~/models/visit.model"
 
 export default new class VisitsService {
 
-    public async getVisit(name_project: string) {
-        // Initialize connection
-        await initConnection();
-
-        // Find visit
-        return Visit.findOne({ where: { name_project: name_project } }).then(record => record?.toJSON());
-    }
-
     public async incrementVisit(name_project: string) {
         // Initialize connection
         await initConnection();

@@ -10,7 +10,7 @@ const meta: IProjectMeta = {
         { name: "02-conversacion", alt: { es: "Conversación con Stex", en: "A conversation with Stex" } },
     ],
     date: "2026-06-03",
-    updated: "2026-11-29",
+    updated: "2026-12-16",
     url: "https://chat.stexcore.net",
     tags: ["Next.js", "React", "TypeScript", "Material UI", "PostgreSQL", "DeepSeek"],
     locales: {
