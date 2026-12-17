@@ -31,9 +31,9 @@
     animation: sway var(--sway, 9s) ease-in-out infinite alternate;
 }
 
-/* Project logos in white */
+/* Project logos in white; bump ?v= when a logo file changes, so the CDN serves the new one */
 .stexcore {
-    background-image: url(/brand/stexcore-white.svg);
+    background-image: url(/brand/stexcore-white.svg?v=1);
     --x: 20%;
     --y: 22%;
     --size: 52px;
@@ -42,7 +42,7 @@
 }
 
 .stex {
-    background-image: url(/brand/stex-white.svg);
+    background-image: url(/brand/stex-white.svg?v=1);
     --x: 76%;
     --y: 18%;
     --size: 46px;
@@ -51,7 +51,7 @@
 }
 
 .stexcrm {
-    background-image: url(/brand/stexcrm-white.svg);
+    background-image: url(/brand/stexcrm-white.svg?v=1);
     --x: 24%;
     --y: 70%;
     --size: 46px;
@@ -60,7 +60,7 @@
 }
 
 .meowitv {
-    background-image: url(/brand/meowitv-white.svg);
+    background-image: url(/brand/meowitv-white.svg?v=1);
     --x: 72%;
     --y: 72%;
     --size: 50px;
